@@ -893,6 +893,29 @@ async function handleRequest(req, res) {
     reqPath = '/index.html';
   }
 
+  const normalizedRel = reqPath.replace(/^\/+/, '').toLowerCase();
+  const blockedStaticFiles = new Set([
+    'users.json',
+    'pro-orders.json',
+    'pro-settings.json',
+    'leads.json',
+    'bot-states.json',
+    'package.json',
+    'app.js',
+    'bot.js',
+    'admin-bot.js',
+    'storage.js',
+    'server.js',
+    'render.yaml',
+    'procfile',
+    'vercel.json'
+  ]);
+  if (pathname === '/__blocked' || blockedStaticFiles.has(normalizedRel) || normalizedRel.startsWith('.')) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Access Denied');
+    return;
+  }
+
   const filePath = path.join(__dirname, reqPath);
   if (!filePath.startsWith(__dirname)) {
     res.writeHead(403);

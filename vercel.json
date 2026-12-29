@@ -6,16 +6,14 @@
       "includeFiles": "{users.json,pro-orders.json,pro-settings.json,js/universities.js}"
     }
   },
-  "rewrites": [
-    { "source": "/users.json", "destination": "/api/index.js?__route=/__blocked" },
-    { "source": "/pro-orders.json", "destination": "/api/index.js?__route=/__blocked" },
-    { "source": "/pro-settings.json", "destination": "/api/index.js?__route=/__blocked" },
-    { "source": "/leads.json", "destination": "/api/index.js?__route=/__blocked" },
-    { "source": "/bot-states.json", "destination": "/api/index.js?__route=/__blocked" },
-    { "source": "/(app|bot|admin-bot|storage|server)\\.js", "destination": "/api/index.js?__route=/__blocked" },
-    { "source": "/api/(.*)", "destination": "/api/index.js?__route=/api/$1" },
-    { "source": "/health", "destination": "/api/index.js?__route=/health" },
-    { "source": "/robots.txt", "destination": "/api/index.js?__route=/robots.txt" },
-    { "source": "/sitemap.xml", "destination": "/api/index.js?__route=/sitemap.xml" }
+  "routes": [
+    { "src": "^/(users|pro-orders|pro-settings|leads|bot-states|package)\\.json$", "dest": "/api/index.js?__route=/__blocked" },
+    { "src": "^/(app|bot|admin-bot|storage|server)\\.js$", "dest": "/api/index.js?__route=/__blocked" },
+    { "src": "^/vercel\\.json$", "dest": "/api/index.js?__route=/__blocked" },
+    { "src": "^/api/(.*)$", "dest": "/api/index.js?__route=/api/$1" },
+    { "src": "^/health$", "dest": "/api/index.js?__route=/health" },
+    { "src": "^/robots\\.txt$", "dest": "/api/index.js?__route=/robots.txt" },
+    { "src": "^/sitemap\\.xml$", "dest": "/api/index.js?__route=/sitemap.xml" },
+    { "handle": "filesystem" }
   ]
 }
